@@ -1,5 +1,5 @@
 /* Bewaart de app op de telefoon, zodat hij ook zonder internet werkt. */
-var CACHE = 'kaartjes-1.0.0';
+var CACHE = 'kaartjes-1.1.0';
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'lib/bwip-js.min.js', 'lib/zxing.min.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 

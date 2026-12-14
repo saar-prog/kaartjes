@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '1.0.0';
+  var VER = '1.1.0';
   var KEY = 'kaartjes.v1';
 
   var FORMATS = [
@@ -109,7 +109,11 @@
   function render() {
     var list = $('list');
     list.textContent = '';
-    var sorted = cards.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'nl', { sensitivity: 'base' }); });
+    var q = norm($('q').value);
+    var sorted = cards.filter(function (c) { return !q || norm(c.name + ' ' + (c.note || '')).indexOf(q) > -1; }).sort(function (a, b) {
+      if (q) { var sa = norm(a.name).indexOf(q) === 0, sb = norm(b.name).indexOf(q) === 0; if (sa !== sb) return sa ? -1 : 1; }
+      return a.name.localeCompare(b.name, 'nl', { sensitivity: 'base' });
+    });
     sorted.forEach(function (c) {
       var b = document.createElement('button');
       b.className = 'card' + (isLight(c.color || COLORS[0]) ? ' light' : '');
@@ -122,8 +126,16 @@
       list.appendChild(b);
     });
     $('empty').hidden = cards.length > 0;
+    $('searchBar').hidden = cards.length === 0;
+    $('noHits').hidden = !(cards.length && q && !sorted.length);
     $('installHint').hidden = isStandalone();
   }
+  function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
+  $('q').addEventListener('input', render);
+  $('q').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); var first = $('list').querySelector('.card'); this.blur(); if (first && norm(this.value)) first.click(); }
+  });
+
   function isStandalone() {
     return window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   }
@@ -471,6 +483,11 @@
   render();
 
   if ('serviceWorker' in navigator && window.isSecureContext) {
+    var hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').catch(function () {});
+    // Nieuwe versie geïnstalleerd: één keer herladen zodat je hem meteen ziet.
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController && !window.__herladen) { window.__herladen = true; location.reload(); }
+    });
   }
 })();
