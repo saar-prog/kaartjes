@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '1.1.0';
+  var VER = '1.2.0';
   var KEY = 'kaartjes.v1';
 
   var FORMATS = [
