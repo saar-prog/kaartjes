@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '1.2.0';
+  var VER = '1.3.0';
   var KEY = 'kaartjes.v1';
 
   var FORMATS = [
@@ -33,7 +33,7 @@
   };
   LABEL.upce = 'UPC-E';
 
-  var COLORS = ['#16302b', '#0b5cad', '#00a0e2', '#2e7d32', '#e0301e', '#ff6f00', '#f5b400', '#c2185b', '#5e35b1', '#37474f', '#141a18', '#ffffff'];
+  var COLORS = ['#4F6B3D', '#A84A25', '#E2A72E', '#9CAF88', '#3B2A20', '#0b5cad', '#00a0e2', '#e0301e', '#ff6f00', '#c2185b', '#5e35b1', '#ffffff'];
 
   var $ = function (id) { return document.getElementById(id); };
   var cards = load();
@@ -104,7 +104,7 @@
   function isLight(hex) {
     var h = hex.replace('#', '');
     var r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16);
-    return (0.299 * r + 0.587 * g + 0.114 * b) > 170;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 160;
   }
   function render() {
     var list = $('list');

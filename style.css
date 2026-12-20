@@ -1,21 +1,15 @@
-:root{
-  color-scheme:light dark;
-  --bg:light-dark(#f3f1ec,#101413);
-  --panel:light-dark(#ffffff,#1b2220);
-  --ink:light-dark(#141a18,#eef2ef);
-  --muted:light-dark(#5b6662,#a3b0ab);
-  --line:light-dark(#dcd8cf,#2c3633);
-  --brand:#16302b;
-  --accent:#ff5a36;
-  --danger:#c62828;
-  --st:env(safe-area-inset-top,0px);
-  --sb:env(safe-area-inset-bottom,0px);
-  --sl:env(safe-area-inset-left,0px);
-  --sr:env(safe-area-inset-right,0px);
-}
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-700.woff2) format('woff2');font-weight:700 900;font-display:swap}
+:root{color-scheme:light;
+--creme:#FBF3E4;--wit:#fff;--bruin:#3B2A20;--olijf:#4F6B3D;--salie:#9CAF88;--salie40:#D7DFCF;--terracotta:#A84A25;--mosterd:#E2A72E;--rand:#E7DCC4;
+--bg:var(--creme);--panel:var(--wit);--ink:var(--bruin);--muted:#6B5A4E;--line:var(--rand);
+--brand:var(--olijf);--accent:var(--terracotta);--accentInk:#fff;--danger:#9B2C1B;--ok:var(--olijf);--warn:var(--mosterd);
+--head:Caprasimo,Georgia,serif;--sans:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -111,3 +105,46 @@ legend{font-size:15px;font-weight:600;margin-bottom:6px;padding:0}
 .searchBar{position:sticky;top:calc(var(--st) + 66px);z-index:4;padding:12px calc(var(--sr) + 16px) 0 calc(var(--sl) + 16px);max-width:900px;margin:0 auto;background:var(--bg)}
 .searchBar input{width:100%;min-height:48px;padding:10px 14px 10px 42px;font-size:17px;border:1px solid var(--line);border-radius:12px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%23808a86' stroke-width='2.2'/%3E%3Cpath d='M15.5 15.5l5 5' stroke='%23808a86' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 13px center}
 .noHits{text-align:center;color:var(--muted);margin:24px 16px 0}
+
+/* ===== Huisstijl Gewoon Lekker Groen ===== */
+:focus-visible{outline:3px solid var(--mosterd);outline-offset:2px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.2}
+.top,.wk-top{background:var(--olijf);color:var(--creme)}
+.top{position:sticky;padding-bottom:16px}
+.top::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(var(--terracotta) 0 2px,var(--olijf) 2px 3px,var(--mosterd) 3px 5px,var(--olijf) 5px 6px)}
+.top h1{font:400 28px/1.2 var(--head);letter-spacing:0;color:var(--creme)}
+.tabs button{font-weight:700;min-height:56px}
+.tabs button.on{color:var(--olijf);box-shadow:inset 0 3px 0 var(--terracotta)}
+.btn{border-radius:999px;background:var(--terracotta);color:#fff;border:2px solid var(--terracotta);font-weight:700;min-height:48px}
+.btn.ghost,.btn.alt{background:transparent;color:var(--terracotta);border:2px solid var(--terracotta)}
+.btn.accent,.btn.acc{background:var(--olijf);border-color:var(--olijf);color:#fff}
+.btn.danger{background:transparent;color:var(--danger);border:2px solid var(--danger)}
+.btn.bad{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.big{border-radius:999px}
+.card,.ride,.hint,.day,.opt,.rcard,.stats div{border-radius:16px}
+input,select,textarea,.inp{border-radius:10px;border:1px solid #cdbf9f;background:var(--panel)}
+.chip{border-radius:999px;border-color:var(--rand);min-height:40px}
+.chip.on{background:var(--olijf);border-color:var(--olijf);color:#fff}
+.sheetTop button,.x{color:var(--terracotta)}
+.sheetTop h2,.card h2,.sh-in h2,.sect h2{color:var(--olijf)}
+.toast{background:var(--bruin);color:var(--creme);border-radius:999px}
+a{color:var(--terracotta);text-decoration:underline}
+.bar{background:var(--salie40)}
+.bar i{background:var(--olijf)}
+.big,.live .km,.stats b,.logn b{font-family:var(--head);font-weight:400;letter-spacing:0}
+.month{font-family:var(--head);font-weight:400}
+.top h1{font-size:30px}
+.top .icon{background:rgba(251,243,228,.16)}
+.card{box-shadow:none}
+.card.light{color:var(--bruin)}
+.card b{font-family:var(--head);font-weight:400;letter-spacing:0}
+.fab{border-radius:999px;background:var(--terracotta);box-shadow:none;border:2px solid var(--terracotta)}
+.tile{border-radius:16px;background:var(--olijf)}
+.wide{border-radius:999px;background:var(--terracotta);color:#fff;min-height:52px}
+.danger{border-radius:999px}
+.colors button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--terracotta)}
+.form input,.form select{border:1px solid #cdbf9f}
+.hint,.msg{border-radius:16px}
+.msg.ok{border-color:var(--olijf)}
+.confirm .box{border-radius:16px}
+.frame span{background:var(--mosterd);box-shadow:none}

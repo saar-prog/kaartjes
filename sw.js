@@ -1,7 +1,7 @@
 /* Bewaart de app op de telefoon, zodat hij ook zonder internet werkt. */
-var CACHE = 'kaartjes-1.2.0';
+var CACHE = 'kaartjes-1.3.0';
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
-  'lib/bwip-js.min.js', 'lib/zxing.min.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+  'lib/bwip-js.min.js', 'lib/zxing.min.js', 'fonts/caprasimo.woff2', 'fonts/nunito-400.woff2', 'fonts/nunito-700.woff2', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
